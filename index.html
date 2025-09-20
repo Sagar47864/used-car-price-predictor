@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Used Car Price Predictor</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main Container Card -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-lg w-full">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Used Car Price Predictor</h1>
+        <p class="text-center text-sm text-gray-500 mb-8">Enter the details of the car to get a price estimate.</p>
+
+        <!-- Prediction Form -->
+        <form id="predictionForm" class="space-y-6">
+            <!-- Year -->
+            <div>
+                <label for="year" class="block text-sm font-medium text-gray-700 mb-1">Year</label>
+                <input type="number" id="year" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., 2018" required>
+            </div>
+
+            <!-- Kilometers Driven -->
+            <div>
+                <label for="kilometers" class="block text-sm font-medium text-gray-700 mb-1">Kilometers Driven</label>
+                <input type="number" id="kilometers" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., 50000" required>
+            </div>
+
+            <!-- Fuel Type -->
+            <div>
+                <label for="fuelType" class="block text-sm font-medium text-gray-700 mb-1">Fuel Type</label>
+                <select id="fuelType" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    <option value="" disabled selected>Select Fuel Type</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                </select>
+            </div>
+
+            <!-- Seller Type -->
+            <div>
+                <label for="sellerType" class="block text-sm font-medium text-gray-700 mb-1">Seller Type</label>
+                <select id="sellerType" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    <option value="" disabled selected>Select Seller Type</option>
+                    <option value="Dealer">Dealer</option>
+                    <option value="Individual">Individual</option>
+                </select>
+            </div>
+
+            <!-- Transmission -->
+            <div>
+                <label for="transmission" class="block text-sm font-medium text-gray-700 mb-1">Transmission</label>
+                <select id="transmission" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    <option value="" disabled selected>Select Transmission</option>
+                    <option value="Manual">Manual</option>
+                    <option value="Automatic">Automatic</option>
+                </select>
+            </div>
+
+            <!-- Owner -->
+            <div>
+                <label for="owner" class="block text-sm font-medium text-gray-700 mb-1">Number of Owners</label>
+                <select id="owner" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    <option value="" disabled selected>Select Number of Owners</option>
+                    <option value="0">First Owner</option>
+                    <option value="1">Second Owner</option>
+                    <option value="2">Third Owner</option>
+                </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md">
+                Predict Price
+            </button>
+        </form>
+
+        <!-- Prediction Result Display -->
+        <div id="result" class="mt-8 text-center text-2xl font-bold text-gray-800">
+            <span class="text-gray-400 font-normal">Your predicted price will appear here.</span>
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('predictionForm');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent form from submitting normally
+
+            // Get values from form inputs
+            const year = parseInt(document.getElementById('year').value);
+            const kilometers = parseInt(document.getElementById('kilometers').value);
+            const fuelType = document.getElementById('fuelType').value;
+            const sellerType = document.getElementById('sellerType').value;
+            const transmission = document.getElementById('transmission').value;
+            const owner = parseInt(document.getElementById('owner').value);
+
+            // This is a simulated prediction function. In a real application,
+            // you would send a request to a backend API (like the one you could
+            // build with the Python script) with these values and get a real
+            // prediction.
+            const predictedPrice = simulatePrediction(year, kilometers, fuelType, sellerType, transmission, owner);
+
+            // Display the result
+            resultDiv.innerHTML = `<span class="text-indigo-600">Predicted Price:</span> ₹${predictedPrice.toLocaleString('en-IN')}`;
+        });
+
+        function simulatePrediction(year, km, fuel, seller, trans, owner) {
+            // A very simple linear model approximation for demonstration.
+            // This is not a real-world accurate model.
+            // Coefficients are arbitrary for simulation purposes.
+            let price = 0;
+            
+            // Base price based on year
+            price += (year - 2010) * 100000;
+
+            // Price reduction based on kilometers driven
+            price -= (km / 1000) * 500;
+
+            // Adjustments for categorical features
+            if (fuel === 'Diesel') price += 50000;
+            if (fuel === 'CNG') price -= 25000;
+            
+            if (seller === 'Dealer') price += 15000;
+
+            if (trans === 'Automatic') price += 20000;
+
+            // Price reduction for number of owners
+            price -= owner * 10000;
+
+            // Ensure price is not negative
+            if (price < 100000) price = 100000;
+
+            return Math.round(price);
+        }
+    </script>
+</body>
+</html>
